@@ -1,56 +1,176 @@
-/* static/css/styles.css */
-
-body {
-    background-color: #f8f9fa;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+:root {
+    --app-bg: #f4f7fb;
+    --app-primary: #2049b7;
+    --app-primary-dark: #17347f;
+    --app-card-radius: 1.25rem;
 }
 
-.navbar {
-    border-bottom: 3px solid #0d6efd;
+body {
+    background: radial-gradient(circle at top left, #eaf0ff 0, var(--app-bg) 38%, #f8fafc 100%);
+    color: #172033;
+    min-height: 100vh;
+}
+
+.app-navbar {
+    background: linear-gradient(135deg, var(--app-primary-dark), var(--app-primary));
+    box-shadow: 0 0.5rem 1.5rem rgba(23, 52, 127, 0.18);
+}
+
+.navbar-brand,
+.nav-link {
+    letter-spacing: 0.01em;
 }
 
 .card {
-    border: none;
-    border-radius: 12px;
+    border-radius: var(--app-card-radius);
+}
+
+.scanner-shell {
+    max-width: 720px;
+}
+
+.hero-card {
     overflow: hidden;
 }
 
-.card-header {
-    border-bottom: none;
+.hero-icon,
+.success-icon,
+.empty-icon {
+    align-items: center;
+    border-radius: 1rem;
+    display: inline-flex;
+    justify-content: center;
 }
 
-.btn-asistencia {
-    border-radius: 10px;
-    font-weight: bold;
-    transition: transform 0.2s, box-shadow 0.2s;
+.hero-icon {
+    background: #e7eeff;
+    color: var(--app-primary);
+    flex: 0 0 auto;
+    font-size: 1.8rem;
+    height: 3.75rem;
+    width: 3.75rem;
 }
 
-.btn-asistencia:active {
-    transform: scale(0.98);
+.qr-reader {
+    background: #111827;
+    border: 2px dashed rgba(255, 255, 255, 0.35);
+    border-radius: 1rem;
+    min-height: 320px;
+    overflow: hidden;
 }
 
-.btn-asistencia:disabled {
-    opacity: 0.6;
-    transform: none;
+.qr-reader video {
+    border-radius: 1rem;
 }
 
-#qr-reader {
-    border: 3px solid #dee2e6;
-    background-color: #000;
+.btn-lg {
+    border-radius: 0.95rem;
+    font-weight: 700;
+    padding: 0.95rem 1.1rem;
 }
 
-#qr-reader video {
-    object-fit: cover;
+.assistance-btn {
+    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08);
 }
 
-/* Mejora para tabla en móviles */
-@media (max-width: 768px) {
-    .table-responsive {
-        border-radius: 8px;
-        box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+.machine-summary {
+    background: #f8fafc;
+}
+
+.machine-field {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.9rem;
+    padding: 0.8rem;
+}
+
+.machine-field-label {
+    color: #64748b;
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.machine-field-value {
+    color: #172033;
+    font-size: 1rem;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.success-icon {
+    color: #198754;
+    font-size: 4.5rem;
+}
+
+.empty-icon {
+    color: #94a3b8;
+    font-size: 4rem;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.78);
+}
+
+.solicitudes-table-wrapper {
+    border-radius: var(--app-card-radius);
+}
+
+.solicitudes-table thead th {
+    background: #eff4ff;
+    color: #334155;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.solicitudes-table td {
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+
+.badge {
+    border-radius: 999px;
+    padding: 0.48rem 0.65rem;
+}
+
+.acciones-grid {
+    display: grid;
+    gap: 0.35rem;
+    grid-template-columns: repeat(2, minmax(88px, 1fr));
+    min-width: 210px;
+}
+
+.acciones-grid .btn {
+    border-radius: 0.75rem;
+    font-weight: 700;
+}
+
+#estado-alerta.alert {
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 576px) {
+    main.container {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
     }
-    
-    td, th {
-        white-space: nowrap;
+
+    .qr-reader {
+        min-height: 280px;
+    }
+
+    .hero-card .card-body {
+        padding: 1.15rem !important;
+    }
+
+    .acciones-grid {
+        grid-template-columns: 1fr;
+        min-width: 145px;
     }
 }

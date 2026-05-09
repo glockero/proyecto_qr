@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Escanear Máquina - Asistencia Bingo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        
+        <!-- Tarjeta de Escáner -->
+        <div class="card shadow" id="scanner-card">
+            <div class="card-header bg-primary text-white text-center">
+                <h5 class="mb-0"><i class="bi bi-camera me-2"></i>Escanear máquina</h5>
+            </div>
+            <div class="card-body text-center">
+                <p class="text-muted">Escanee el QR pegado en el slot para solicitar asistencia.</p>
+                <div id="qr-reader" class="mx-auto" style="width: 100%; max-width: 400px; border-radius: 8px; overflow: hidden;"></div>
+                <div id="scanner-status" class="mt-3 text-info fw-bold"></div>
+                <button id="btn-start-scanner" class="btn btn-outline-primary mt-3 d-none">
+                    <i class="bi bi-play-circle me-1"></i> Iniciar escáner
+                </button>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Error -->
+        <div class="card shadow border-danger d-none mt-3" id="error-card">
+            <div class="card-body text-center text-danger">
+                <i class="bi bi-exclamation-triangle-fill display-4 mb-3"></i>
+                <h5 class="card-title">Error al leer el QR</h5>
+                <p class="card-text" id="error-message">El QR escaneado no tiene un formato válido.</p>
+                <button class="btn btn-danger mt-2" id="btn-retry">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Volver a intentar
+                </button>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Resumen y Botones (oculta inicialmente) -->
+        <div class="card shadow d-none mt-3" id="machine-card">
+            <div class="card-header bg-success text-white text-center">
+                <h5 class="mb-0"><i class="bi bi-check-circle me-2"></i>Máquina Detectada</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-borderless mb-0">
+                        <tbody>
+                            <tr><th class="text-muted">UID:</th><td id="res-uid" class="fw-bold"></td></tr>
+                            <tr><th class="text-muted">Zona:</th><td id="res-zona"></td></tr>
+                            <tr><th class="text-muted">Sector:</th><td id="res-sector"></td></tr>
+                            <tr><th class="text-muted">VIP:</th><td id="res-vip"></td></tr>
+                            <tr><th class="text-muted">Máquina:</th><td><span id="res-marca"></span> <span id="res-modelo"></span></td></tr>
+                            <tr><th class="text-muted">Theme:</th><td id="res-theme"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <hr class="my-4">
+                
+                <h6 class="text-center mb-3">¿Qué tipo de asistencia necesita?</h6>
+                <div class="d-grid gap-3">
+                    <button class="btn btn-success btn-lg py-3 btn-asistencia shadow-sm" data-tipo="GASTRONOMÍA" disabled>
+                        <i class="bi bi-cup-hot-fill me-2"></i> GASTRONOMÍA
+                    </button>
+                    <button class="btn btn-danger btn-lg py-3 btn-asistencia shadow-sm" data-tipo="TÉCNICA" disabled>
+                        <i class="bi bi-tools me-2"></i> TÉCNICA
+                    </button>
+                    <button class="btn btn-primary btn-lg py-3 btn-asistencia shadow-sm" data-tipo="PROMOCIÓN" disabled>
+                        <i class="bi bi-star-fill me-2"></i> PROMOCIÓN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjeta de Éxito -->
+        <div class="card shadow border-success d-none mt-3" id="success-card">
+            <div class="card-body text-center text-success">
+                <i class="bi bi-check-circle-fill display-1 mb-3"></i>
+                <h4 class="card-title">¡Solicitud enviada!</h4>
+                <p class="card-text">La solicitud <span class="badge bg-success fs-6">#<span id="success-id"></span></span> ha sido registrada con éxito y el personal ha sido notificado.</p>
+                <button class="btn btn-outline-success mt-4 btn-lg w-100" id="btn-scan-again">
+                    <i class="bi bi-qr-code-scan me-2"></i> Escanear otra máquina
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}
